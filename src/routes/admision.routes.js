@@ -1,10 +1,11 @@
-const express = require('express');
-const router = express.Router();
+import { Router } from "express";
 
-router.get('/', (req, res) => {
-    res.json({
-        mensaje: 'Módulo Admisión funcionando'
-    });
+const router = Router();
+
+router.get("/", (req, res) => {
+  res.json({
+    mensaje: "Módulo Admisión funcionando",
+  });
 });
 
-module.exports = router;
+export default router;

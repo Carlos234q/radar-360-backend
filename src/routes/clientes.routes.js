@@ -1,10 +1,8 @@
-const express = require('express');
-const router = express.Router();
+import { Router } from "express";
+import clientesController from "../controllers/clientes.controller.js";
 
-router.get('/', (req, res) => {
-    res.json({
-        mensaje: 'Módulo Clientes funcionando'
-    });
-});
+const router = Router();
 
-module.exports = router;
+router.get("/", clientesController.obtenerClientes);
+
+export default router;

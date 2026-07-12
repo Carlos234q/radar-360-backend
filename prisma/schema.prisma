@@ -1,7 +1,7 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Prisma 7 — La URL de conexión se gestiona desde prisma.config.ts
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +10,41 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+/// Tabla física: clientes
+model Cliente {
+  id_cliente       Int       @id @default(autoincrement())
+  dni              String    @unique @db.VarChar(20)
+  telefono         String?   @db.VarChar(20)
+  nombres          String    @db.VarChar(150)
+  apellido_paterno String    @db.VarChar(100)
+  apellido_materno String    @db.VarChar(100)
+  direccion        String?   @db.VarChar(255)
+  distrito         String?   @db.VarChar(100)
+  deuda_castigada  Decimal   @default(0) @db.Decimal(12, 2)
+  deuda_vigente    Decimal   @default(0) @db.Decimal(12, 2)
+  otras_deudas     Decimal   @default(0) @db.Decimal(12, 2)
+  estado           String    @default("ACTIVO") @db.VarChar(20)
+  ultima_gestion   DateTime?
+
+  // Relación 1:N → Un cliente puede tener muchas admisiones
+  admisiones Admision[]
+
+  @@map("clientes")
+}
+
+/// Tabla física: admisiones
+model Admision {
+  id_admision   Int       @id @default(autoincrement())
+  id_cliente    Int
+  producto      String?   @db.VarChar(150)
+  linea_credito Decimal?  @db.Decimal(12, 2)
+  estado        String    @default("PENDIENTE") @db.VarChar(30)
+  fecha         DateTime?
+
+  // Relación N:1 → Cada admisión pertenece a un solo cliente
+  cliente Cliente @relation(fields: [id_cliente], references: [id_cliente], onDelete: Restrict, onUpdate: Cascade)
+
+  @@map("admisiones")
 }
