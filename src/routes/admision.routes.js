@@ -1,11 +1,8 @@
 import { Router } from "express";
+import admisionController from "../controllers/admision.controller.js";
 
 const router = Router();
 
-router.get("/", (req, res) => {
-  res.json({
-    mensaje: "Módulo Admisión funcionando",
-  });
-});
+router.get("/", admisionController.obtenerAdmisiones);
 
 export default router;
