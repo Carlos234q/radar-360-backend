@@ -11,7 +11,28 @@ import rutasRoutes from "./routes/rutas.routes.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: function (origin, callback) {
+    // Allow requests without Origin header (e.g., curl, postman)
+    if (!origin || origin === 'null') {
+      return callback(null, true);
+    }
+    // Allow localhost, 127.0.0.1, any 192.168.* IP, and any *.devtunnels.ms domain
+    if (
+      origin.includes('localhost') ||
+      origin.includes('127.0.0.1') ||
+      origin.includes('192.168.') ||
+      origin.endsWith('.devtunnels.ms')
+    ) {
+      return callback(null, true);
+    }
+    console.warn(`[CORS Blocked] Origen rechazado: ${origin}`);
+    return callback(new Error('CORS Error: Origen no permitido por la política estricta de seguridad.'));
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With', 'x-sede-id']
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {

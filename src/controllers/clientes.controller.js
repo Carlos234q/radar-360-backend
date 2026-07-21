@@ -20,8 +20,11 @@ async function obtenerClientes(req, res) {
     let parsedLimit = parseInt(limit, 10);
     if (isNaN(parsedLimit) || parsedLimit < 1) {
       parsedLimit = 12;
-    } else if (parsedLimit > 100) {
-      parsedLimit = 100;
+    } else if (parsedLimit > 200) {
+      // Límite temporal para la versión demo de la tesis.
+      // En producción el módulo Mapa tendrá un endpoint propio
+      // para obtener clientes georreferenciados.
+      parsedLimit = 200;
     }
 
     const searchStr = search ? String(search) : "";
